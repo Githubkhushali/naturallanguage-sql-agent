@@ -1,0 +1,594 @@
+:root {
+  --ink: #141414;
+  --muted: #6b665f;
+  --paper: #faf7f0;
+  --panel: #ffffff;
+  --line: #ded7ca;
+  --accent: #126b61;
+  --accent-dark: #0b433d;
+  --error: #b42318;
+}
+
+body {
+  background:
+    linear-gradient(135deg, rgba(18, 107, 97, 0.08), transparent 38%),
+    var(--paper);
+  color: var(--ink);
+  margin: 0;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+.shell {
+  margin: 0 auto;
+  max-width: 1080px;
+  padding: 44px 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgba(32, 25, 16, 0.08);
+  margin-bottom: 22px;
+  padding: 24px;
+}
+
+.query-panel {
+  border-top: 6px solid var(--accent);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 42px;
+  line-height: 1.05;
+  margin: 10px 0 22px;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+textarea {
+  border: 1px solid #a9a195;
+  box-sizing: border-box;
+  min-height: 116px;
+  padding: 14px;
+  resize: vertical;
+  width: 100%;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+  outline: 3px solid rgba(18, 107, 97, 0.18);
+}
+
+.sample-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.sample-button {
+  background: #f2eadf;
+  border: 1px solid var(--line);
+  color: var(--accent-dark);
+  cursor: pointer;
+  padding: 8px 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.actions button {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 10px 14px;
+}
+
+.actions button:disabled {
+  background: #d2ccc2;
+  border-color: #d2ccc2;
+  color: #817a70;
+  cursor: not-allowed;
+}
+
+.error-box {
+  background: #fff1f0;
+  border: 1px solid #f2b8b5;
+  color: var(--error);
+  margin-top: 16px;
+  padding: 12px;
+}
+
+.error-box p {
+  margin: 8px 0;
+}
+
+.error-box code {
+  background: #ffffff;
+  border: 1px solid #f2b8b5;
+  color: #4f1d18;
+  display: block;
+  overflow-x: auto;
+  padding: 8px;
+}
+
+.section-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.section-head span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sql-block,
+.history-item pre {
+  background: #171512;
+  color: #f7f0e6;
+  overflow-x: auto;
+  padding: 14px;
+  white-space: pre-wrap;
+}
+
+.notes {
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 11px 10px;
+  text-align: left;
+}
+
+th {
+  background: #f5efe6;
+  color: var(--accent-dark);
+}
+
+.empty-state {
+  color: var(--muted);
+}
+
+.history-list {
+  display: grid;
+  gap: 12px;
+}
+
+.history-item {
+  border: 1px solid var(--line);
+  padding: 14px;
+}
+
+.history-item p {
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+.history-error {
+  color: var(--error) !important;
+}
+
+@media (max-width: 700px) {
+  .shell {
+    padding: 24px 12px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}
+
+.csv-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.csv-btn:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* ── Column Picker Modal ───────────────────────────────────── */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+  max-width: 480px;
+  width: 90%;
+  padding: 28px;
+}
+
+.modal h3 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+
+.modal p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.column-picker {
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 2px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.column-option {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  font-size: 14px;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 3px;
+}
+
+.column-option:hover {
+  background: #f5efe6;
+}
+
+.column-option input[type="checkbox"] {
+  accent-color: var(--accent);
+  height: 16px;
+  width: 16px;
+  cursor: pointer;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btn-cancel {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 600;
+  padding: 9px 18px;
+}
+
+.btn-cancel:hover {
+  background: #f5efe6;
+}
+
+.btn-download {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 9px 18px;
+}
+
+.btn-download:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.btn-download:disabled {
+  background: #d2ccc2;
+  border-color: #d2ccc2;
+  color: #817a70;
+  cursor: not-allowed;
+}
+
+/* ── Dark Mode Toggle Button ─────────────────────────────── */
+
+.theme-toggle-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+}
+
+.theme-toggle:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+/* ── Dark Mode Colours ───────────────────────────────────── */
+
+body.dark {
+  --ink: #f0ebe3;
+  --muted: #a09890;
+  --paper: #141210;
+  --panel: #1e1c19;
+  --line: #2e2b27;
+  --accent: #2ec4b0;
+  --accent-dark: #1a9e8e;
+  --error: #f87171;
+  background: var(--paper);
+}
+
+body.dark textarea {
+  background: #252320;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+body.dark .sample-button {
+  background: #252320;
+  border-color: var(--line);
+  color: var(--accent);
+}
+
+body.dark th {
+  background: #252320;
+}
+
+body.dark .modal {
+  background: var(--panel);
+}
+
+body.dark .column-option:hover {
+  background: #2a2825;
+}
+
+body.dark .btn-cancel {
+  color: var(--ink);
+}
+
+body.dark .btn-cancel:hover {
+  background: #2a2825;
+}
+
+/* ── Advanced CSV Export Modal ────────────────────────────── */
+
+.csv-modal {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+  width: 90%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.csv-modal-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--paper);
+}
+
+.csv-modal-header h3 { margin: 0; font-size: 18px; }
+
+.csv-modal-close {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.csv-modal-close:hover { color: var(--error); }
+
+.csv-modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.csv-panel { display: flex; flex-direction: column; }
+
+.csv-panel-title {
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.csv-badge {
+  background: var(--accent);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.csv-col-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.csv-link-btn {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0;
+}
+.csv-link-btn:hover { text-decoration: underline; }
+.csv-divider { color: var(--line); }
+
+.csv-col-list, .csv-order-list {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 8px;
+  background: var(--paper);
+}
+
+.csv-col-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+.csv-col-item:hover { background: rgba(0,0,0,0.03); }
+
+.csv-order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.csv-order-item:last-child { border-bottom: none; }
+
+.csv-order-btns button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 2px 6px;
+}
+.csv-order-btns button:hover:not(:disabled) { color: var(--ink); }
+.csv-order-btns button:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.csv-filter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.csv-filter-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.csv-input {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.csv-ext { color: var(--muted); font-size: 13px; }
+
+.csv-summary {
+  padding: 12px 24px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.csv-preview-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 4px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.csv-preview-wrap { padding: 0 24px 24px; }
+.csv-preview-label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.csv-preview-scroll { overflow-x: auto; border: 1px solid var(--line); }
+.csv-preview-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+.csv-modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  background: var(--paper);
+}
+
+/* Dark mode overrides for the advanced modal */
+body.dark .csv-modal-header,
+body.dark .csv-summary,
+body.dark .csv-modal-footer,
+body.dark .csv-col-list,
+body.dark .csv-order-list {
+  background: var(--paper);
+}
+body.dark .csv-col-item:hover { background: rgba(255,255,255,0.05); }
+
+@media (max-width: 700px) {
+  .csv-modal-body { grid-template-columns: 1fr; }
+}

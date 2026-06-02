@@ -1,0 +1,51 @@
+# Environment & secrets
+.env
+.env.*
+*.env
+
+# Python virtual environments
+.venv/
+.venv-1/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Java / Maven / Gradle build output
+target/
+*.class
+*.jar
+*.war
+*.ear
+.gradle/
+build/
+
+# IDE / Editor
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Node modules (if any)
+node_modules/
+npm-debug.log*
+
+# Misc
+*.tmp
+*.bak
+*.swp

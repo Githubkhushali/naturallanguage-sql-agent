@@ -1,0 +1,17 @@
+[
+  {"question": "total orders"},
+  {"question": "orders by status"},
+  {"question": "top 5 customers by spend"},
+  {"question": "top customers by delivered order spend"},
+  {"question": "total payments"},
+  {"question": "orders per customer"},
+  {"question": "average order value"},
+  {"question": "top selling products"},
+  {"question": "customers with most orders"},
+  {"question": "revenue by product"},
+  {"question": "latest orders"},
+  {"question": "total delivered orders"},
+  {"question": "pending orders count"},
+  {"question": "customers with highest payments"},
+  {"question": "products with highest revenue"}
+]

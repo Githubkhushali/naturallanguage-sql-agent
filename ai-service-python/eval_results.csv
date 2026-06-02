@@ -1,0 +1,16 @@
+question,success,latency_ms,sql
+total orders,True,12764,SELECT COUNT(*) AS total_orders FROM orders;
+orders by status,True,3334,"SELECT o.order_id, o.status FROM orders o ORDER BY o.status LIMIT 100;"
+top 5 customers by spend,True,7042,"SELECT c.customer_id, SUM(oi.quantity * p.price) AS total_spend FROM orders o JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.customer_id ORDER BY total_spend DESC LIMIT 5"
+top customers by delivered order spend,True,6660,"SELECT c.full_name, SUM(oi.unit_price * oi.quantity) AS total_spend FROM orders o JOIN order_items oi ON o.order_id = oi.order_id JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'delivered' GROUP BY c.full_name ORDER BY total_spend DESC LIMIT 100"
+total payments,True,2725,SELECT SUM(amount) AS total_payments FROM payments;
+orders per customer,True,4852,"SELECT c.full_name, COUNT(o.order_id) AS orders_count FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.full_name ORDER BY orders_count DESC LIMIT 100;"
+average order value,True,5122,SELECT AVG(o.unit_price * oi.quantity) AS average_order_value FROM orders o JOIN order_items oi ON o.order_id = oi.order_id LIMIT 100
+top selling products,True,7977,"SELECT p.product_name, SUM(oi.quantity) AS total_quantity FROM orders o JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_name ORDER BY total_quantity DESC LIMIT 100"
+customers with most orders,True,5979,"SELECT c.customer_id, c.full_name, COUNT(o.order_id) AS total_orders FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.customer_id, c.full_name ORDER BY total_orders DESC LIMIT 100;"
+revenue by product,True,5340,"SELECT p.product_name, SUM(p.price * oi.quantity) AS revenue FROM products p JOIN order_items oi ON p.product_id = oi.product_id GROUP BY p.product_name LIMIT 100"
+latest orders,True,10775,"SELECT o.order_id, c.full_name, o.order_date, p.product_name FROM orders o JOIN customers c ON o.customer_id = c.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status IN ('open', 'in_progress') ORDER BY o.order_date DESC LIMIT 100"
+total delivered orders,True,4249,SELECT COUNT(*) AS total_delivered_orders FROM orders WHERE status = 'delivered'
+pending orders count,True,3096,SELECT COUNT(*) FROM orders WHERE status = 'pending'
+customers with highest payments,True,7696,"SELECT c.customer_id, SUM(p.amount) AS total_payments FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id LEFT JOIN order_items oi ON o.order_id = oi.order_id LEFT JOIN payments p ON oi.order_item_id = p.order_id GROUP BY c.customer_id ORDER BY total_payments DESC LIMIT 100;"
+products with highest revenue,True,7043,"SELECT p.product_id, SUM(oi.quantity * p.price) AS revenue FROM products p JOIN order_items oi ON p.product_id = oi.product_id GROUP BY p.product_id ORDER BY revenue DESC LIMIT 100"
